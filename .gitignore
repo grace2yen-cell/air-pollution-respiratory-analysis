@@ -1,0 +1,19 @@
+# 가상환경
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 데이터셋 (용량/저작권 문제로 저장소에 포함하지 않음)
+bigdataSet/
