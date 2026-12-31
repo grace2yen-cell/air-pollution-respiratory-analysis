@@ -61,8 +61,13 @@ datasets = {
 
 # 수도권(서울·경기·인천 각각) vs 비수도권
 df['detailed_area'] = df['area'].apply(lambda x: x if x in METRO_AREAS else '비수도권')
+
+# 환자 수는 지역별로 합하고, 오염 농도는 평균을 낸다
+monthly = df.groupby(['year', 'month', 'detailed_area'], as_index=False).agg(
+    {**{c: 'mean' for c in pollution_cols}, **{c: 'sum' for c in all_patient_cols}})
+
 datasets['상세지역별_평균_데이터셋.csv'] = calculate_per_capita(
-    df.groupby('detailed_area')[measurement_columns].mean().reset_index(),
+    monthly.groupby('detailed_area')[measurement_columns].mean().reset_index(),
     metropolitan_population,
     'detailed_area'
 )
